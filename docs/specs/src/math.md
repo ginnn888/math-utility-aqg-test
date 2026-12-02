@@ -1,6 +1,6 @@
 ﻿# Specification: src/math.js
 
-Generate exactly seven top-level Jest tests. Do not use `test.each` or `it.each`.
+Generate exactly nine top-level Jest tests. Do not use `test.each` or `it.each`.
 Use the requirement ID in each test name. Import the exported functions from `src/math.js`.
 
 1. [REQ-MATH-001] **Exports and validation:** Confirm all six exports are functions: `add`, `subtract`, `multiply`, `divide`, `calculatePercentage`, and `modulo`. For every function, verify invalid arguments throw `TypeError`: string, `null`, `undefined`, or `NaN` uses message `Inputs must be valid numbers`; `Infinity` or `-Infinity` uses message `Inputs must be finite numbers`. Check invalid values in both argument positions.
@@ -16,3 +16,7 @@ Use the requirement ID in each test name. Import the exported functions from `sr
 6. [REQ-MATH-006] **Percentage:** Verify `calculatePercentage(25, 100) === 25`, `calculatePercentage(1, 3)` is approximately `33.33333333333333`, and a total of `0` or `-0` returns `0`.
 
 7. [REQ-MATH-007] **Modulo:** Verify `modulo(7, 4) === 3`, `modulo(-7, 4) === 1`, and `modulo(5.5, 2)` is approximately `1.5`. Dividing modulo by `0` or `-0` must throw `Error` with message `Cannot modulo by zero`.
+
+8. [REQ-MATH-008] **Even numbers:** Verify `isEven(4)`, `isEven(0)`, and `isEven(-2)` returns `true`.
+
+9. [REQ-MATH-009] **Odd numbersand non-integers:** Verify `isEven(3)`, `isEven(-3)`, and `isEven(2.5)` returns `false`.

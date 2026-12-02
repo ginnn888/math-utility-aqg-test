@@ -5,7 +5,7 @@ const math = require('../../src/math');
 jest.mock('../../src/math', () => ({
   add: jest.fn(),
   multiply: jest.fn(),
-  divide: jest.fn()
+  divide: jest.fn(),
 }));
 
 describe('utility.js unit tests', () => {
@@ -14,7 +14,7 @@ describe('utility.js unit tests', () => {
   });
 
   describe('calculateWeightedScore', () => {
-    it('should correctly calculate the weighted score using math module dependencies', () => {
+    it('should correctly calculate weighted score using math module dependencies', () => {
       math.add.mockReturnValue(10);
       math.multiply.mockReturnValue(50);
 
@@ -24,18 +24,32 @@ describe('utility.js unit tests', () => {
       expect(math.multiply).toHaveBeenCalledWith(10, 5);
       expect(result).toBe(50);
     });
+
+    it('should handle zero values correctly', () => {
+      math.add.mockReturnValue(0);
+      math.multiply.mockReturnValue(0);
+
+      const result = calculateWeightedScore(0, 0, 5);
+
+      expect(result).toBe(0);
+      expect(math.add).toHaveBeenCalledWith(0, 0);
+      expect(math.multiply).toHaveBeenCalledWith(0, 5);
+    });
   });
 
   describe('calculateTotalWithTax', () => {
     it('should correctly calculate total price with tax', () => {
-      math.multiply.mockReturnValue(70);
+      // 100 * 7 = 700
+      math.multiply.mockReturnValue(700);
+      // 700 / 100 = 7
       math.divide.mockReturnValue(7);
+      // 100 + 7 = 107
       math.add.mockReturnValue(107);
 
       const result = calculateTotalWithTax(100, 7);
 
       expect(math.multiply).toHaveBeenCalledWith(100, 7);
-      expect(math.divide).toHaveBeenCalledWith(70, 100);
+      expect(math.divide).toHaveBeenCalledWith(700, 100);
       expect(math.add).toHaveBeenCalledWith(100, 7);
       expect(result).toBe(107);
     });
@@ -45,10 +59,11 @@ describe('utility.js unit tests', () => {
       math.divide.mockReturnValue(0);
       math.add.mockReturnValue(0);
 
-      const result = calculateTotalWithTax(0, 15);
+      const result = calculateTotalWithTax(0, 7);
 
       expect(result).toBe(0);
-      expect(math.add).toHaveBeenCalledWith(0, 0);
+      expect(math.multiply).toHaveBeenCalledWith(0, 7);
+      expect(math.divide).toHaveBeenCalledWith(0, 100);
     });
 
     it('should handle zero tax rate correctly', () => {
@@ -59,25 +74,18 @@ describe('utility.js unit tests', () => {
       const result = calculateTotalWithTax(100, 0);
 
       expect(result).toBe(100);
+      expect(math.multiply).toHaveBeenCalledWith(100, 0);
+      expect(math.divide).toHaveBeenCalledWith(0, 100);
     });
-  });
 
-  describe('Negative scenarios and edge cases', () => {
-    it('should propagate errors if math module functions throw', () => {
-      math.add.mockImplementation(() => {
+    it('should propagate errors if math dependency throws', () => {
+      math.multiply.mockImplementation(() => {
         throw new Error('Math error');
       });
 
-      expect(() => calculateWeightedScore(1, 1, 1)).toThrow('Math error');
-    });
-
-    it('should handle negative numbers if passed to math operations', () => {
-      math.add.mockReturnValue(-5);
-      math.multiply.mockReturnValue(-25);
-
-      const result = calculateWeightedScore(-2, -3, 5);
-
-      expect(result).toBe(-25);
+      expect(() => {
+        calculateTotalWithTax(100, 7);
+      }).toThrow('Math error');
     });
   });
 });

@@ -75,5 +75,15 @@ function modulo(a, b) {
   return Object.is(result, -0) ? 0 : result;
 }
 
-module.exports = { add, subtract, multiply, divide, calculatePercentage, modulo };
+function isEven(value) {
+  validateNumbers(value);
+  return Number.isInteger(value) && value % 2 === 0;
+}
+module.exports = {
+  add, subtract, multiply, divide,
+  calculatePercentage, modulo, isEven
+};
+
+
+module.exports = { add, subtract, multiply, divide, calculatePercentage, modulo, isEven };
 // Trigger AI scan

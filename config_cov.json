@@ -1,4 +1,11 @@
 {
   "global": 80,
-  "files": {}
+  "complexity": {
+    "global": 10,
+    "files": {}
+  },
+  "files": {
+    "src/math.js": 95,
+    "src/utility.js":95
+  }
 }

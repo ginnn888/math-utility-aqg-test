@@ -1,7 +1,7 @@
 /********
  * Basic math utility functions.
  **********/
-
+// test
 /**
  * Validates that all provided arguments are numbers and finite.
  * @param {...*} args
